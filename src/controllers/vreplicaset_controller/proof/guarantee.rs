@@ -71,7 +71,6 @@ pub open spec fn local_pods_are_bound_to_vrs_with_key(controller_id: int, cr_key
     }
 }
 
-#[verifier(spinoff_prover)]
 #[verifier(rlimit(200))]
 pub proof fn lemma_local_pods_are_bound_to_vrs_with_key_preserves_from_s_to_s_prime(
     cluster: Cluster, controller_id: int, cr_key: ObjectRef, s: ClusterState, s_prime: ClusterState
@@ -325,7 +324,6 @@ ensures
 }
 
 #[verifier(rlimit(50))]
-#[verifier(spinoff_prover)]
 pub proof fn guarantee_condition_holds(spec: TempPred<ClusterState>, cluster: Cluster, controller_id: int)
     requires
         spec.entails(lift_state(cluster.init())),
